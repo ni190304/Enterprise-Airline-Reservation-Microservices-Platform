@@ -47,7 +47,10 @@ public class RouteConfig {
     @Order(1)
     public RouterFunction<ServerResponse> adminAirlineCoreServiceRoutes() {
         return GatewayRouterFunctions.route("admin-airline-core-routes")
-                .route(RequestPredicates.GET("/api/airlines"), HandlerFunctions.http())
+                .route(RequestPredicates.GET("/api/airlines")
+                        .or(RequestPredicates.POST("/api/airlines/{id}/approve"))
+                        .or(RequestPredicates.POST("/api/airlines/{id}/suspend"))
+                        .or(RequestPredicates.POST("/api/airlines/{id}/ban")), HandlerFunctions.http())
                 .filter(LoadBalancerFilterFunctions.lb("airline-core-service"))
                 .before(this::jwtAuthFilter)
                 .before(request -> requireRole(request, UserRole.ROLE_SYSTEM_ADMIN.toString()))

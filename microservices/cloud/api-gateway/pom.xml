@@ -69,7 +69,7 @@
 				<version>3.5.2</version>
 				<configuration>
 				<to>
-					<image>nayak19/gds-api-gateway:1.0.0</image>
+					<image>nayak1934/gds-api-gateway:1.0.0</image>
 				</to>
 				</configuration>
 			</plugin>

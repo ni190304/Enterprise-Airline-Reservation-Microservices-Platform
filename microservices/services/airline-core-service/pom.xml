@@ -109,7 +109,7 @@
 				<version>3.5.2</version>
 				<configuration>
 				<to>
-					<image>nayak19/gds-airline:1.0.0</image>
+					<image>nayak1934/gds-airline:1.0.0</image>
 				</to>
 				</configuration>
 			</plugin>

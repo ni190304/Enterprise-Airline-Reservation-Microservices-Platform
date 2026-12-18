@@ -21,13 +21,17 @@ import com.project.location_service.model.Airport;
 import com.project.location_service.model.City;
 
 @Service
-@RequiredArgsConstructor 
+@RequiredArgsConstructor
 public class AirportServiceImpl implements AirportService {
 
     private final AirportRepository airportRepository;
     private final CityRepository cityRepository;
 
     @Override
+    @Caching(evict = {
+            @CacheEvict(cacheNames = "allAirports", allEntries = true),
+            @CacheEvict(cacheNames = "airportsByCity", allEntries = true)
+    })
     public AirportResponse createAirport(AirportRequest request) throws Exception {
 
         if (airportRepository.findByIataCode(request.getIataCode()).isPresent()) {

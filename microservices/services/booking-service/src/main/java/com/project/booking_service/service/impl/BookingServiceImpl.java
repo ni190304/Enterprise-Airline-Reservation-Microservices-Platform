@@ -89,7 +89,8 @@ public class BookingServiceImpl implements BookingService {
             passenger1.setBooking(booking);
         }
 
-        Double fareTotal = fareIntegrationService.calculateFareTotal(request.getFareId());
+        Double fareTotal = fareIntegrationService.calculateFareTotal(request.getFareId())
+                * request.getPassengers().size();
         Double seatPrice = seatClient.calculateSeatPrice(booking.getSeatInstanceIds());
         Double ancillaryPrice = ancillaryClient.calculateAncillariesPrice(booking.getAncillaryIds());
         Double mealPrice = ancillaryClient.calculateMealPrice(booking.getMealIds());
@@ -202,6 +203,13 @@ public class BookingServiceImpl implements BookingService {
         FlightResponse flightResponse = new FlightResponse();
 
         List<SeatInstanceResponse> seatInstanceResponses = new ArrayList<>();
+        if (booking.getSeatInstanceIds() != null) {
+            for (Long seatId : booking.getSeatInstanceIds()) {
+                SeatInstanceResponse s = new SeatInstanceResponse();
+                s.setId(seatId);
+                seatInstanceResponses.add(s);
+            }
+        }
         FlightInstanceResponse flightInstanceResponse = new FlightInstanceResponse();
 
         return BookingMapper.toResponse(

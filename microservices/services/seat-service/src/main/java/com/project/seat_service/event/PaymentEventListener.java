@@ -21,7 +21,7 @@ public class PaymentEventListener {
     private final BookingClient bookingClient;
     private final SeatInstanceService seatInstanceService;
 
-    @KafkaListener(topics = "payment.completed", groupId = "seat-service-group")
+    @KafkaListener(topics = "payment-completed", groupId = "seat-service-group")   // was "payment.completed"
     public void handleBookingConfirmed(PaymentCompletedEvent event) {
 
         BookingResponse bookingResponse = bookingClient.getBookingById(event.getBookingId());

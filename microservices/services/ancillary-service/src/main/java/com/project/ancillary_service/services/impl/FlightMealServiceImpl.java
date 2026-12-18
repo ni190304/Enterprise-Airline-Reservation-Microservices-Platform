@@ -116,6 +116,6 @@ public class FlightMealServiceImpl implements FlightMealService {
         for (FlightMeal meal : meals) {
             price += meal.getPrice();
         }
-        return 0.0;
+        return price;
     }
 }

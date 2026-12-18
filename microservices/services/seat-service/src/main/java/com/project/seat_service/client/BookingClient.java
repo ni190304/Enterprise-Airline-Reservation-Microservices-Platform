@@ -11,7 +11,7 @@ import com.project.payload.response.BookingResponse;
 @FeignClient(name = "booking-service")
 public interface BookingClient {
 
-    @GetMapping("/api/bookings/{id}")
+    @GetMapping("/api/booking/{id}")    
     BookingResponse getBookingById(
             @PathVariable Long id);
 }
