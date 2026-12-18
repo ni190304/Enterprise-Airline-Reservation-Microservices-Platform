@@ -239,7 +239,7 @@ services:
 
 
   config-server:
-    image: "nayak19/gds-config-server:1.0.0"
+    image: "nayak1934/gds-config-server:1.0.0"
     container_name: gds-config-server
     mem_limit: 512m
     mem_reservation: 256m
@@ -276,7 +276,7 @@ services:
   # ===========================================================================
 
   service-registry:
-    image: "nayak19/gds-service-registry:1.0.0"
+    image: "nayak1934/gds-service-registry:1.0.0"
     container_name: gds-eureka-server
     mem_limit: 512m
     mem_reservation: 256m
@@ -300,7 +300,7 @@ services:
 
   
   api-gateway:
-    image: "nayak19/gds-api-gateway:1.0.0"
+    image: "nayak1934/gds-api-gateway:1.0.0"
     container_name: gds-api-gateway
     mem_limit: 512m
     mem_reservation: 256m
@@ -326,7 +326,7 @@ services:
   # ===========================================================================
 
   user-service:
-    image: "nayak19/gds-user:1.0.0"
+    image: "nayak1934/gds-user:1.0.0"
     container_name: gds-user-service
     mem_limit: 512m
     mem_reservation: 256m
@@ -351,7 +351,7 @@ services:
     restart: unless-stopped
 
   airline-core-service:
-    image: "nayak19/gds-airline:1.0.0"
+    image: "nayak1934/gds-airline:1.0.0"
     container_name: gds-airline-core-service
     mem_limit: 512m
     mem_reservation: 256m
@@ -380,7 +380,7 @@ services:
     restart: unless-stopped
 
   flight-ops-service:
-    image: "nayak19/gds-flight:1.0.0"
+    image: "nayak1934/gds-flight:1.0.0"
     container_name: gds-flight-ops-service
     mem_limit: 512m
     mem_reservation: 256m
@@ -410,7 +410,7 @@ services:
     restart: unless-stopped
 
   location-service:
-    image: "nayak19/gds-location:1.0.0"
+    image: "nayak1934/gds-location:1.0.0"
     container_name: gds-location-service
     mem_limit: 512m
     mem_reservation: 256m
@@ -438,7 +438,7 @@ services:
       JAVA_TOOL_OPTIONS: "-Xms128m -Xmx384m -XX:+UseG1GC"
 
   seat-service:
-    image: "nayak19/gds-seat:1.0.0"
+    image: "nayak1934/gds-seat:1.0.0"
     container_name: gds-seat-service
     mem_limit: 512m
     mem_reservation: 256m
@@ -465,7 +465,7 @@ services:
       JAVA_TOOL_OPTIONS: "-Xms128m -Xmx384m -XX:+UseG1GC"
 
   pricing-service:
-    image: "nayak19/gds-pricing:1.0.0"
+    image: "nayak1934/gds-pricing:1.0.0"
     container_name: gds-pricing-service
     mem_limit: 512m
     mem_reservation: 256m
@@ -493,7 +493,7 @@ services:
       JAVA_TOOL_OPTIONS: "-Xms128m -Xmx384m -XX:+UseG1GC"
 
   ancillary-service:
-    image: "nayak19/gds-ancillary:1.0.0"
+    image: "nayak1934/gds-ancillary:1.0.0"
     container_name: gds-ancillary-service
     mem_limit: 512m
     mem_reservation: 256m
@@ -517,7 +517,7 @@ services:
       JAVA_TOOL_OPTIONS: "-Xms128m -Xmx384m -XX:+UseG1GC"
 
   booking-service:
-    image: "nayak19/gds-booking:1.0.0"
+    image: "nayak1934/gds-booking:1.0.0"
     container_name: gds-booking-service
     mem_limit: 512m
     mem_reservation: 256m
@@ -541,7 +541,7 @@ services:
       JAVA_TOOL_OPTIONS: "-Xms128m -Xmx384m -XX:+UseG1GC"
 
   payment-service:
-    image: "nayak19/gds-payment:1.0.0"
+    image: "nayak1934/gds-payment:1.0.0"
     container_name: gds-payment-service
     mem_limit: 512m
     mem_reservation: 256m
